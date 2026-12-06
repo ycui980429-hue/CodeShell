@@ -1,11 +1,12 @@
 <div align="center">
-  <img src="assets/icon.svg" width="88" alt="CodeShell" />
-  <h1>CodeShell</h1>
+  <img src="assets/icon.svg" width="88" alt="Opsvault" />
+  <h1>Opsvault</h1>
+  <p><sub>原名 CodeShell（v1.82.0 起改名，老用户数据自动沿用）</sub></p>
   <p><b>一个会自己看服务器、自己动手的 AI 运维工作台。</b></p>
   <p>
     <img alt="platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-3e8bff" />
     <img alt="electron" src="https://img.shields.io/badge/Electron-30-47848f" />
-    <img alt="version" src="https://img.shields.io/badge/version-1.81.1-00b894" />
+    <img alt="version" src="https://img.shields.io/badge/version-1.82.0-00b894" />
     <img alt="license" src="https://img.shields.io/badge/license-Proprietary-lightgrey" />
   </p>
 </div>
@@ -76,9 +77,9 @@ AI 自己规划出任务清单、跑 `df -h` 看分区、用 `du` 定位到具�
   <img src="assets/screenshots/15-mcp-client.png" alt="接入外部 MCP 服务器" width="900" />
 </p>
 
-以前 CodeShell 只能把自己的能力**暴露**给别人；现在也能**使用**别人的工具 ——
+以前 Opsvault 只能把自己的能力**暴露**给别人；现在也能**使用**别人的工具 ——
 任何 MCP 服务器（K8s、云厂商、Prometheus、GitHub…）都能接进来，
-工具直接出现在 AI 的工具列表里。这类工具做的是 CodeShell 以外的事，**每次调用都会请你确认**。
+工具直接出现在 AI 的工具列表里。这类工具做的是 Opsvault 以外的事，**每次调用都会请你确认**。
 
 没有现成配置时给三条可点的示例（Kubernetes / GitHub / Prometheus），
 点一下直接填入，不用手抄命令行：
@@ -88,7 +89,7 @@ AI 自己规划出任务清单、跑 `df -h` 看分区、用 `du` 定位到具�
 </p>
 
 反过来，「对外提供服务」是另一个方向 —— 让 Claude Desktop、Cursor 等外部 agent
-通过本机回环地址使用 CodeShell 的资产列表与只读执行能力：
+通过本机回环地址使用 Opsvault 的资产列表与只读执行能力：
 
 <p align="center">
   <img src="assets/screenshots/16-mcp-server.png" alt="MCP 服务端设置" width="900" />
@@ -195,7 +196,7 @@ AI 能动手，就得有人管得住。这几条是硬约束，不是提示词�
 | **危险命令识别看命令位** | `rm -rf`、`mkfs`、`dd of=/dev/sda` 等；解释器包装（`bash -c "…"`、`eval`）、命令替换（`$(…)`）、`find -delete`、`base64 -d \| bash` 都会递归判定，超过 3 层包装直接按危险处理 |
 | **泄露自查** | 读私钥、凭据硬编码进命令行、`INTO OUTFILE`、打包 `~/.ssh` 外传等单独提示，与"破坏性"分开 |
 | **循环守卫** | 同一命令/工具调用连续重复先提醒、10 次终止（防止模型打转烧 token） |
-| **凭据只在本机** | AES-256-CBC 加密落盘，`~/Library/Application Support/CodeShell/`（Windows 为 `%APPDATA%\CodeShell\`），不上传任何服务器 |
+| **凭据只在本机** | AES-256-CBC 加密落盘，`~/Library/Application Support/Opsvault/`（Windows 为 `%APPDATA%\Opsvault\`；旧版目录会自动沿用），不上传任何服务器 |
 
 ---
 
@@ -211,7 +212,7 @@ AI 能动手，就得有人管得住。这几条是硬约束，不是提示词�
 | **Docker** | 以标签页打开（可与其他面板并看）· 容器/镜像/卷/网络 · **拉取镜像（带进度）** · **自定义私有仓库** · **Compose 编辑与启停** · 容器内终端与文件管理 · 本地 socket / TCP / SSH 隧道三种连接 |
 | **AI 助手** | 原生工具调用（16 个工具）· 逐条审批 · 任务清单 · 子代理并行 · 后台任务 · 本机文件读写 · 外部 MCP 工具 · 上下文压缩 · 数据库助手 |
 | **资产源** | 从 **git 仓库或本地文件** 同步资产清单（团队共享配置），支持全部导入格式 |
-| **资产导入导出** | CodeShell JSON / CSV / PuTTY .reg / MobaXterm ini / Xshell .xsh / SecureCRT / Tabby |
+| **资产导入导出** | Opsvault JSON / CSV / PuTTY .reg / MobaXterm ini / Xshell .xsh / SecureCRT / Tabby |
 | **安全基线检查** | **25 项只读检测** · 多机并发扫描（逐机进度）· 按等级分级与筛选 · **AI 分析整改方案** · 导出 PDF / Word / CSV |
 | **MCP** | **服务端**：把资产与只读执行能力暴露给外部 agent；**客户端**：接入 Kubernetes / 云厂商 / Prometheus 等外部工具 |
 | **自动更新** | 设置里检查新版本 → 下载 → 下次退出时装；macOS 未签名构建自动降级为「前往下载」 |
@@ -237,12 +238,12 @@ AI 能动手，就得有人管得住。这几条是硬约束，不是提示词�
 
 从 **[Releases](../../releases)** 下载：
 
-- **macOS（Apple Silicon）**：`CodeShell-<version>-arm64.dmg`
-- **Windows（x64）**：`CodeShell-<version>-win-x64-setup.exe`（安装版）或 `-portable.exe`（免安装）
+- **macOS（Apple Silicon）**：`Opsvault-<version>-arm64.dmg`
+- **Windows（x64）**：`Opsvault-<version>-win-x64-setup.exe`（安装版）或 `-portable.exe`（免安装）
 
 > ⚠️ 安装包未购买代码签名证书，首次运行系统会拦一下 —— 这是正常现象，不是文件损坏也不是病毒。
 > 详细步骤见 **[安装说明.txt](./安装说明.txt)**。简单说：
-> **Windows** 点「更多信息」→「仍要运行」；**macOS** 在「应用程序」里右键 CodeShell → 打开。
+> **Windows** 点「更多信息」→「仍要运行」；**macOS** 在「应用程序」里右键 Opsvault → 打开。
 > 每个版本都在 Release 页公布 SHA-256 供校验。
 
 ## 技术栈
@@ -253,7 +254,7 @@ MCP SDK（客户端 + 服务端）
 
 ## 关于本仓库
 
-本仓库是 CodeShell 的**发布与文档页**：这里提供安装包下载、功能说明与更新日志。
+本仓库是 Opsvault 的**发布与文档页**：这里提供安装包下载、功能说明与更新日志。
 **应用源码为闭源**，不在本仓库中。
 
 - 安装包下载：[Releases](../../releases)
