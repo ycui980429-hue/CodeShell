@@ -5,27 +5,55 @@
       <stop offset="0%" stop-color="#181d26"/>
       <stop offset="100%" stop-color="#0a0c10"/>
     </linearGradient>
-    <!-- C 的字面：上缘受光、下缘略沉，给平涂的字母一点体积感 -->
-    <linearGradient id="ink" x1="0%" y1="0%" x2="0%" y2="100%">
+    <!-- 门体：上缘受光、下缘略沉，给平涂的金属一点体积感 -->
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#ffc46b"/>
       <stop offset="55%" stop-color="#ffb454"/>
       <stop offset="100%" stop-color="#f0a343"/>
+    </linearGradient>
+    <!-- 钥匙孔：比门体略深一档，避免和大圆环糊成一块 -->
+    <linearGradient id="hole" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b0d11"/>
+      <stop offset="100%" stop-color="#1b2029"/>
     </linearGradient>
   </defs>
 
   <!-- 圆角底板（macOS 图标圆角约为边长的 22.4%） -->
   <rect width="1024" height="1024" rx="230" fill="url(#bg)"/>
-  <!-- 内缘一圈极淡的墨亮描边：把深底从 Dock 背景里分离出来 -->
+  <!-- 内缘一圈极淡的亮描边：把深底从 Dock 背景里分离出来 -->
   <rect x="6" y="6" width="1012" height="1012" rx="224" fill="none"
         stroke="#e9ecf1" stroke-opacity="0.07" stroke-width="6"/>
 
-  <!-- 大写 C：几何构造，端面**水平**（专业字形的关键 —— 直接把圆环切成一段弧，
-       端面会是径向斜切，看着就"歪"）。外半径 352、笔画 104、端面 y=356/668，
-       开口朝右，字形居中；用 evenodd 填出环与开口。 -->
-  <path fill="url(#ink)" fill-rule="evenodd"
-        d="M 827.5 356
-           A 352 352 0 1 0 827.5 668
-           L 704.8 668
-           A 248 248 0 1 1 704.8 356
-           Z"/>
+  <!-- 刻度环：保险柜转盘的暗示。压得很淡（0.22），小尺寸下自然消失，
+       大尺寸时让「这是一个可以转动的东西」一眼可读。 -->
+  <g stroke="#ffb454" stroke-opacity="0.26" stroke-width="10" stroke-linecap="round">
+    <line x1="512" y1="118" x2="512" y2="176"/>
+    <line x1="512" y1="848" x2="512" y2="906"/>
+    <line x1="118" y1="512" x2="176" y2="512"/>
+    <line x1="848" y1="512" x2="906" y2="512"/>
+    <line x1="234" y1="234" x2="275" y2="275"/>
+    <line x1="749" y1="749" x2="790" y2="790"/>
+    <line x1="790" y1="234" x2="749" y2="275"/>
+    <line x1="275" y1="749" x2="234" y2="790"/>
+  </g>
+
+  <!-- 库门本体：一个足够粗的圆环。半径 286、笔画 96 ——
+       在 16px 下环的内外径仍有 2px 以上，不会糊成一个实心圆点。 -->
+  <circle cx="512" cy="512" r="286" fill="none" stroke="url(#steel)" stroke-width="84"/>
+
+  <!-- 门环左上的一点受光：让金属不是纯平涂 -->
+  <path d="M 300 330 A 300 300 0 0 1 470 214" fill="none"
+        stroke="#fff2d6" stroke-opacity="0.35" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- 钥匙孔：圆孔 + 下收的槽，**用门体同一色**而不是深色。
+       深色孔在 32px 下会彻底消失，整个图标就退化成一个圆环（和旧图标的 C 撞脸）；
+       同色实心块在小尺寸下仍能看出「环里有个孔」。 -->
+  <g fill="url(#steel)">
+    <circle cx="512" cy="452" r="86"/>
+    <path d="M 478 508
+             L 546 508
+             L 566 636
+             Q 512 674 458 636
+             Z"/>
+  </g>
 </svg>

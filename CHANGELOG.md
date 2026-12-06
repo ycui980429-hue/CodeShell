@@ -2,6 +2,34 @@
 
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)：新功能 +0.1.0、修复/样式 +0.0.1、不兼容改动 +1.0.0。
 
+## v1.82.1 — 名字改彻底；换新图标
+
+### 还有哪些地方在叫旧名字
+
+v1.82.0 改了界面上的文案，但有些名字藏在别处，这次一并收掉：
+
+| 位置 | 之前 | 现在 |
+|---|---|---|
+| MCP 服务端标识（Claude Desktop / Cursor 的服务器列表里能看到） | `codeshell` | `opsvault` |
+| 插件加载协议 | `codeshell-plugin://` | `opsvault-plugin://`（旧协议仍注册为别名，已装插件不用改） |
+| 插件 TypeScript 类型 | `CodeShellPlugin` | `OpsvaultPlugin`（旧名保留为 @deprecated 别名） |
+| 资产导出格式 | `codeshell-json` | `opsvault-json`（旧 id 仍可导入，导出的 JSON 标记为 `opsvault`） |
+| 审计 CSV / 临时目录 / 本地账号默认域 | codeshell-\* | opsvault-\* |
+| 环境变量 | `CODESHELL_*` | `OPSVAULT_*`（旧名继续认，已有脚本不用改） |
+
+**刻意没有改的**（改了会丢数据）：
+- 用户数据目录 `CodeShell` / `codeshell` —— 老用户升级时自动沿用；
+- 加密密钥文件名 `codeshell_key` —— 存在就继续用，换名字等于已存的资产密码全部解不开；
+- 仓库地址、插件仓地址 —— 它们是真的远端地址，产品名与仓库名是两件事。
+
+### 新图标
+
+旧图标是个字母 C（CodeShell 的首字母），改名后没有意义了。新图标是**保险库门 + 钥匙孔**：
+深色底板、琥珀色门环、同色钥匙孔，外圈一圈很淡的转盘刻度。
+
+钥匙孔特意用**和门环同一个颜色**而不是深色 —— 试过深色，32px 下孔会完全消失、整个图标退化成
+一个圆环，反而和旧的 C 更像。
+
 ## v1.82.0 — 改名 Opsvault；会话持久化、协作终端；AI 链路四项修复
 
 ### 产品改名：CodeShell → Opsvault
